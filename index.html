@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPR Mobile Order</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="order-wrapper">
+    <div class="tab-bar">
+      <button type="button" class="tab-button active" data-tab="receiptTab">Receipt</button>
+      <button type="button" class="tab-button" data-tab="productsTab">Products</button>
+    </div>
+
+    <section id="receiptTab" class="tab-panel active">
+      <div class="receipt-toolbar">
+        <h1>Order Receipt</h1>
+        <button id="printReceiptBtn" type="button">Print</button>
+      </div>
+      <p id="printStatus" class="print-status"></p>
+
+      <div class="bill-header">
+        <div class="bill-company">GPR Fancy &amp; General</div>
+        <div class="bill-meta">GSTN No: 37BVXPG5388N1ZU</div>
+        <div class="bill-meta">Ph: 9290643247</div>
+        <div class="bill-customer-grid">
+          <label>
+            Name
+            <input id="customerName" type="text" placeholder="Customer Name">
+          </label>
+          <label>
+            Mobile No
+            <input id="customerMobile" type="text" placeholder="Mobile No">
+          </label>
+          <label>
+            Bill No
+            <input id="billNumber" type="text" placeholder="Bill No">
+          </label>
+        </div>
+      </div>
+
+      <div class="receipt-category-bar" id="receiptCategoryBar">
+        <button type="button" class="receipt-cat-button active" data-cat="all">All</button>
+        <button type="button" class="receipt-cat-button" data-cat="thumbs-up">Thumbs Up</button>
+        <button type="button" class="receipt-cat-button" data-cat="campa">campa</button>
+        <button type="button" class="receipt-cat-button" data-cat="water">water</button>
+        <button type="button" class="receipt-cat-button" data-cat="soda">soda</button>
+        <button type="button" class="receipt-cat-button" data-cat="others">Others</button>
+      </div>
+
+      <section id="orderList" class="order-list">
+        <div id="itemTableBody"></div>
+        <div class="tax-summary">
+          <div>CGST: <strong id="cgstValue">₹0</strong></div>
+          <div>SGST: <strong id="sgstValue">₹0</strong></div>
+          <div>Total Tax: <strong id="taxValue">₹0</strong></div>
+        </div>
+        <div class="grand-total-row">
+          <span>Qty <strong id="totalQtyValue">0</strong></span>
+          <strong id="grandTotalValue">₹0</strong>
+        </div>
+      </section>
+    </section>
+
+    <section id="productsTab" class="tab-panel">
+      <div class="products-header">
+        <h1>Manage Products</h1>
+      </div>
+      <form id="productForm" class="product-form">
+        <label>
+          Product Name
+          <input id="productName" type="text" placeholder="Enter product name" required>
+        </label>
+        <label>
+          Price
+          <input id="productPrice" type="number" placeholder="Enter price" min="0" step="1" required>
+        </label>
+        <label>
+          Available Qty
+          <input id="productQty" type="number" placeholder="Enter available qty" min="0" step="1" required>
+        </label>
+        <label>
+          Category
+          <select id="productCategory">
+            <option value="thumbs-up">Thumbs Up</option>
+            <option value="campa">campa</option>
+            <option value="water">water</option>
+            <option value="soda">soda</option>
+            <option value="others">Others</option>
+          </select>
+        </label>
+        <label>
+          GST %
+          <input id="productGst" type="number" placeholder="Enter GST %" min="0" step="0.01" required>
+        </label>
+        <button id="addProductBtn" type="submit">Add Product</button>
+      </form>
+
+      <div class="product-category-bar" id="productCategoryBar">
+        <button type="button" class="product-cat-button active" data-cat="thumbs-up">Thumbs Up</button>
+        <button type="button" class="product-cat-button" data-cat="campa">campa</button>
+        <button type="button" class="product-cat-button" data-cat="water">water</button>
+        <button type="button" class="product-cat-button" data-cat="soda">soda</button>
+        <button type="button" class="product-cat-button" data-cat="others">Others</button>
+      </div>
+
+      <div class="product-list" id="productList"></div>
+    </section>
+  </main>
+  <script src="renderOrderTable.js"></script>
+</body>
+</html>

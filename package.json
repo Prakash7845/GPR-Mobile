@@ -1,0 +1,14 @@
+{
+  "name": "gpr-mobile-receipt",
+  "version": "1.0.0",
+  "description": "Receipt app with ESC/POS thermal printer support",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "escpos": "^3.0.0-alpha.6",
+    "escpos-network": "^3.0.0-alpha.5",
+    "escpos-usb": "^3.0.0-alpha.4"
+  }
+}
